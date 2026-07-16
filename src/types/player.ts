@@ -13,6 +13,15 @@ export const STAT_META: Record<StatKey, { label: string; short: string }> = {
   physical: { label: 'Físico', short: 'FIS' },
 }
 
+export const NEUTRAL_STATS: PlayerStats = {
+  pace: 60,
+  shooting: 60,
+  passing: 60,
+  dribbling: 60,
+  defense: 60,
+  physical: 60,
+}
+
 export interface Player {
   id: string
   name: string

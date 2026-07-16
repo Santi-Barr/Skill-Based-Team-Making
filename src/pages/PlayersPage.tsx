@@ -1,4 +1,4 @@
-import { Plus, UserPlus } from 'lucide-react'
+import { Plus, Telescope, UserPlus } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
@@ -6,9 +6,11 @@ import AddPlayerDialog from '../components/players/AddPlayerDialog'
 import PlayerCard from '../components/players/PlayerCard'
 import Button from '../components/ui/Button'
 import { usePlayers } from '../hooks/usePlayers'
+import { usePreseason } from '../hooks/usePreseason'
 
 export default function PlayersPage() {
   const { players, addPlayer, removePlayer } = usePlayers()
+  const { preseason } = usePreseason()
   const [dialogOpen, setDialogOpen] = useState(false)
   const navigate = useNavigate()
 
@@ -52,6 +54,27 @@ export default function PlayersPage() {
               Agregar jugador
             </Button>
           </div>
+
+          {preseason?.status !== 'revealed' && (
+            <button
+              type="button"
+              onClick={() => navigate('/pretemporada')}
+              className="mt-6 flex w-full items-center justify-between gap-4 rounded-2xl border border-royal/40 bg-royal/10 p-4 text-left transition-all hover:border-royal/70 active:scale-[0.99]"
+            >
+              <div className="flex items-center gap-3">
+                <Telescope className="shrink-0 text-royal" size={22} />
+                <div>
+                  <p className="font-bold">La pretemporada</p>
+                  <p className="text-sm text-ink-dim">
+                    {preseason
+                      ? `En curso — ${preseason.votersDone.length}/${players.length} votaron`
+                      : 'El grupo vota en secreto y las cartas se revelan todas juntas.'}
+                  </p>
+                </div>
+              </div>
+              <span className="shrink-0 text-sm font-bold text-royal">{preseason ? 'Continuar →' : 'Empezar →'}</span>
+            </button>
+          )}
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             <AnimatePresence mode="popLayout">

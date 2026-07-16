@@ -5,6 +5,7 @@ import HistoryPage from './pages/HistoryPage'
 import MatchesPage from './pages/MatchesPage'
 import PlayerDetailPage from './pages/PlayerDetailPage'
 import PlayersPage from './pages/PlayersPage'
+import PreseasonPage from './pages/PreseasonPage'
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="/" element={<DashboardPage />} />
         <Route path="/jugadores" element={<PlayersPage />} />
         <Route path="/jugadores/:id" element={<PlayerDetailPage />} />
+        <Route path="/pretemporada" element={<PreseasonPage />} />
         <Route path="/partidos" element={<MatchesPage />} />
         <Route path="/historial" element={<HistoryPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
