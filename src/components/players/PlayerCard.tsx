@@ -6,30 +6,10 @@ import { calculateOverall, cardTier } from '../../algorithms/overall'
 import type { Player, Position } from '../../types/player'
 import { positionShort, STAT_KEYS, STAT_META } from '../../types/player'
 import Button from '../ui/Button'
+import { gradientFor, initialsOf } from './identity'
 
 // La posición puede faltar para poder usar la carta como vista previa en vivo.
 export type PlayerCardData = Omit<Player, 'position'> & { position?: Position }
-
-const GRADIENTS = [
-  'from-emerald-400 to-cyan-400',
-  'from-violet-500 to-fuchsia-400',
-  'from-amber-400 to-orange-500',
-  'from-sky-400 to-indigo-500',
-  'from-rose-400 to-red-500',
-  'from-lime-400 to-emerald-500',
-]
-
-// Determinista sobre la identidad: el mismo apodo conserva sus colores para siempre.
-function gradientFor(seed: string): string {
-  let hash = 0
-  for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0
-  return GRADIENTS[hash % GRADIENTS.length]
-}
-
-function initialsOf(text: string): string {
-  const words = text.trim().split(/\s+/).slice(0, 2)
-  return words.map((w) => [...w][0]?.toUpperCase() ?? '').join('') || '?'
-}
 
 const TIER_STYLES: Record<CardTier | 'mystery', { frame: string; overall: string }> = {
   gold: {

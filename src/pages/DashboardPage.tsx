@@ -1,9 +1,9 @@
 import { motion } from 'motion/react'
 
 const roadmap = [
-  { step: 'Iteración 3', title: 'Partidos', detail: 'Cargar un partido en menos de 90 segundos.' },
   { step: 'Iteración 4', title: 'El reveal', detail: 'Las cartas reaccionan a cada partido.' },
   { step: 'Iteración 5', title: 'Historial', detail: 'Timeline, rachas y estadísticas del grupo.' },
+  { step: 'Iteración 6', title: 'Equipos', detail: 'Balance automático y comparación visual.' },
 ]
 
 export default function DashboardPage() {

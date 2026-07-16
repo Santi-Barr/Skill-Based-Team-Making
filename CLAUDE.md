@@ -46,6 +46,7 @@ Tema: dark único. Tokens en `src/index.css` (`@theme`): `night`, `surface`, `su
 - [x] It. 1 — Jugadores: tipos core, persistencia local, alta y listado (2026-07-16)
 - [x] It. 2 — La carta: stats, overall por posición, tiers, radar, detalle con edición (2026-07-16)
 - [x] It. 2b — Pretemporada: votación cruzada "pasá el teléfono" + reveal + autopercepción (2026-07-16)
-- [ ] It. 3 — Cargar un partido: el flow de <90 segundos
+- [x] It. 3 — Cargar un partido: wizard de 4 pasos, evento inmutable (2026-07-16)
 - [ ] It. 4 — El reveal: las cartas reaccionan al partido
 - [ ] It. 5 — Historial, rachas y dashboard
+- [ ] It. 6 — Equipos: balance automático, draft manual, comparación visual
