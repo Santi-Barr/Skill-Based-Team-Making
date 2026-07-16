@@ -1,0 +1,20 @@
+import { Navigate, Route, Routes } from 'react-router'
+import AppShell from './components/layout/AppShell'
+import DashboardPage from './pages/DashboardPage'
+import HistoryPage from './pages/HistoryPage'
+import MatchesPage from './pages/MatchesPage'
+import PlayersPage from './pages/PlayersPage'
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<AppShell />}>
+        <Route path="/" element={<DashboardPage />} />
+        <Route path="/jugadores" element={<PlayersPage />} />
+        <Route path="/partidos" element={<MatchesPage />} />
+        <Route path="/historial" element={<HistoryPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
+  )
+}

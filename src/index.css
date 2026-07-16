@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  /* Base — la app es dark mode único */
+  --color-night: #0a0e1a;
+  --color-surface: #121829;
+  --color-surface-2: #1b2338;
+  --color-line: #24304f;
+  --color-ink: #e8ecf5;
+  --color-ink-dim: #8a94ad;
+
+  /* Acentos */
+  --color-pitch: #34d399; /* verde cancha — acento primario */
+  --color-volt: #22d3ee; /* cyan — remate de gradientes */
+  --color-royal: #8b5cf6; /* violeta — acento secundario */
+  --color-gold: #fbbf24; /* dorado — MVP y momentos especiales */
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-night);
+  background-image:
+    radial-gradient(1100px 550px at 50% -10%, rgb(139 92 246 / 0.1), transparent 60%),
+    radial-gradient(900px 500px at 85% 110%, rgb(52 211 153 / 0.06), transparent 60%);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
