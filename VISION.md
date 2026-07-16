@@ -80,6 +80,11 @@ Todo corre local en esta etapa. La arquitectura queda preparada para incorporar 
 
 - **D1 (2026-07-16) — Los partidos son la fuente de verdad, y son inmutables.** Cartas, overall, radar, rachas, historial y futuros logros se **derivan** de los partidos con funciones puras; nunca se editan a mano. Por qué: permite mostrar el antes/después de cada carta (el reveal), recalcular todo cuando mejore el algoritmo, y habilita temporadas, Team of the Week y logros retroactivos sin migrar datos.
 - **D2 (2026-07-16) — Los algoritmos viven aislados y versionados.** Todo cálculo (overall, balance de equipos, rachas) es una función pura en su propio módulo, sin tocar UI ni persistencia. Por qué: son el corazón del juego y van a cambiar muchas veces; tienen que poder testearse y reemplazarse sin romper nada.
+- **D3 (2026-07-16) — El MVP es single-device.** Una persona del grupo (el admin) opera la app y carga los datos; el resto consume la historia desde ese dispositivo o por capturas compartidas. Sin auth, sin sync, sin backend en el MVP. Por qué: acorta el camino al primer uso real con el grupo, que es el criterio de éxito. Consecuencia: exportar/importar los datos (backup JSON) es IMPRESCINDIBLE antes del primer uso real — la historia del grupo no puede vivir a merced de un "borrar datos de navegación".
+
+## Criterio de éxito del MVP
+
+El MVP está terminado cuando el grupo real pueda usarlo alrededor de un partido de verdad: cargar el resultado esa misma noche, mostrar las cartas actualizadas en el grupo, y que eso genere conversación. Del uso real — no de nuestras hipótesis — salen las prioridades siguientes.
 
 ## Core del MVP
 

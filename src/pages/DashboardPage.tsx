@@ -1,9 +1,9 @@
 import { motion } from 'motion/react'
 
 const roadmap = [
-  { step: 'Iteración 1', title: 'Jugadores', detail: 'El plantel del grupo, cada uno con su perfil.' },
   { step: 'Iteración 2', title: 'Las cartas', detail: 'Overall, radar y la identidad de cada jugador.' },
   { step: 'Iteración 3', title: 'Partidos', detail: 'Cargar un partido en menos de 90 segundos.' },
+  { step: 'Iteración 4', title: 'El reveal', detail: 'Las cartas reaccionan a cada partido.' },
 ]
 
 export default function DashboardPage() {

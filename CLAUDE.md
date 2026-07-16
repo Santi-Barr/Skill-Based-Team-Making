@@ -43,8 +43,8 @@ Tema: dark único. Tokens en `src/index.css` (`@theme`): `night`, `surface`, `su
 ## Roadmap MVP
 
 - [x] It. 0 — Fundación: scaffolding, tema dark, shell de navegación (2026-07-16)
-- [ ] It. 1 — Jugadores: tipos core, persistencia local, alta y listado
-- [ ] It. 2 — La carta: overall, posición, radar (decisión pendiente: cold start de los overalls)
+- [x] It. 1 — Jugadores: tipos core, persistencia local, alta y listado (2026-07-16)
+- [ ] It. 2 — La carta: overall, posición, radar (cold start: inclinación a votación cruzada, confirmar al diseñarla)
 - [ ] It. 3 — Cargar un partido: el flow de <90 segundos
 - [ ] It. 4 — El reveal: las cartas reaccionan al partido
 - [ ] It. 5 — Historial, rachas y dashboard
