@@ -3,6 +3,7 @@ import AppShell from './components/layout/AppShell'
 import DashboardPage from './pages/DashboardPage'
 import HistoryPage from './pages/HistoryPage'
 import MatchesPage from './pages/MatchesPage'
+import PlayerDetailPage from './pages/PlayerDetailPage'
 import PlayersPage from './pages/PlayersPage'
 
 export default function App() {
@@ -11,6 +12,7 @@ export default function App() {
       <Route element={<AppShell />}>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/jugadores" element={<PlayersPage />} />
+        <Route path="/jugadores/:id" element={<PlayerDetailPage />} />
         <Route path="/partidos" element={<MatchesPage />} />
         <Route path="/historial" element={<HistoryPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

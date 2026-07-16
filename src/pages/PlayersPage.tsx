@@ -1,6 +1,7 @@
 import { Plus, UserPlus } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
+import { useNavigate } from 'react-router'
 import AddPlayerDialog from '../components/players/AddPlayerDialog'
 import PlayerCard from '../components/players/PlayerCard'
 import Button from '../components/ui/Button'
@@ -9,6 +10,7 @@ import { usePlayers } from '../hooks/usePlayers'
 export default function PlayersPage() {
   const { players, addPlayer, removePlayer } = usePlayers()
   const [dialogOpen, setDialogOpen] = useState(false)
+  const navigate = useNavigate()
 
   return (
     <>
@@ -54,7 +56,13 @@ export default function PlayersPage() {
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             <AnimatePresence mode="popLayout">
               {players.map((player, i) => (
-                <PlayerCard key={player.id} player={player} index={i} onRemove={removePlayer} />
+                <PlayerCard
+                  key={player.id}
+                  player={player}
+                  index={i}
+                  onClick={() => navigate(`/jugadores/${player.id}`)}
+                  onRemove={removePlayer}
+                />
               ))}
             </AnimatePresence>
             <button

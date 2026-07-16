@@ -1,11 +1,26 @@
 export type Position = 'GK' | 'DEF' | 'MID' | 'FWD'
 
+export const STAT_KEYS = ['pace', 'shooting', 'passing', 'dribbling', 'defense', 'physical'] as const
+export type StatKey = (typeof STAT_KEYS)[number]
+export type PlayerStats = Record<StatKey, number>
+
+export const STAT_META: Record<StatKey, { label: string; short: string }> = {
+  pace: { label: 'Ritmo', short: 'RIT' },
+  shooting: { label: 'Tiro', short: 'TIR' },
+  passing: { label: 'Pase', short: 'PAS' },
+  dribbling: { label: 'Regate', short: 'REG' },
+  defense: { label: 'Defensa', short: 'DEF' },
+  physical: { label: 'Físico', short: 'FIS' },
+}
+
 export interface Player {
   id: string
   name: string
   nickname?: string
   dorsal?: number
   position: Position
+  /** Ausente = carta sin scoutear: se revela en la pretemporada o la carga el admin. */
+  stats?: PlayerStats
   createdAt: string
 }
 

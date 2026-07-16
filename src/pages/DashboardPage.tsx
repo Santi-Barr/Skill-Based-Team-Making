@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 
 const roadmap = [
-  { step: 'Iteración 2', title: 'Las cartas', detail: 'Overall, radar y la identidad de cada jugador.' },
+  { step: 'Iteración 2b', title: 'La pretemporada', detail: 'La votación del grupo revela las cartas.' },
   { step: 'Iteración 3', title: 'Partidos', detail: 'Cargar un partido en menos de 90 segundos.' },
   { step: 'Iteración 4', title: 'El reveal', detail: 'Las cartas reaccionan a cada partido.' },
 ]

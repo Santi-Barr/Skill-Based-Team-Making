@@ -18,6 +18,14 @@ export function addPlayer(input: NewPlayer): Player {
   return player
 }
 
+export function updatePlayer(id: string, patch: Partial<Omit<Player, 'id' | 'createdAt'>>): void {
+  saveData(
+    KEY,
+    VERSION,
+    listPlayers().map((p) => (p.id === id ? { ...p, ...patch } : p)),
+  )
+}
+
 export function removePlayer(id: string): void {
   saveData(
     KEY,
