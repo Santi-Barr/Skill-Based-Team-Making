@@ -57,7 +57,7 @@ export default function NewMatchPage() {
     })
 
   const save = () => {
-    addMatch({
+    const saved = addMatch({
       playedAt,
       score,
       participants: selected.map((id) => ({
@@ -68,7 +68,7 @@ export default function NewMatchPage() {
       })),
       mvpId: mvpId ?? undefined,
     })
-    navigate('/partidos')
+    navigate(`/partidos/${saved.id}/reveal`)
   }
 
   const canContinue = [selected.length >= 2, teamCounts.A >= 1 && teamCounts.B >= 1, true, true][step]

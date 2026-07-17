@@ -2,12 +2,14 @@ import { ArrowLeft, Pencil } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
+import { evolveStats } from '../algorithms/evolution'
 import { calculateOverall } from '../algorithms/overall'
 import { biggestGap, selfStats } from '../algorithms/scouting'
 import PlayerCard from '../components/players/PlayerCard'
 import StatRadar from '../components/players/StatRadar'
 import StatSliders from '../components/players/StatSliders'
 import Button from '../components/ui/Button'
+import { useMatches } from '../hooks/useMatches'
 import { usePlayers } from '../hooks/usePlayers'
 import { usePreseason } from '../hooks/usePreseason'
 import type { PlayerStats } from '../types/player'
@@ -16,6 +18,7 @@ import { NEUTRAL_STATS, STAT_KEYS, STAT_META } from '../types/player'
 export default function PlayerDetailPage() {
   const { id } = useParams()
   const { players, updatePlayer } = usePlayers()
+  const { matches } = useMatches()
   const { preseason } = usePreseason()
   const [draft, setDraft] = useState<PlayerStats | null>(null)
 
@@ -23,7 +26,12 @@ export default function PlayerDetailPage() {
   if (!player) return <Navigate to="/jugadores" replace />
 
   const editing = draft !== null
-  const stats = draft ?? player.stats
+  // La carta vigente es derivada: base del scouting + efectos de los partidos (D1).
+  const current = player.stats ? evolveStats(player.stats, player, matches) : undefined
+  const stats = editing ? draft : current
+
+  const baseOverall = player.stats ? calculateOverall(player.stats, player.position) : undefined
+  const currentOverall = current ? calculateOverall(current, player.position) : undefined
 
   const startEditing = () => setDraft(player.stats ? { ...player.stats } : { ...NEUTRAL_STATS })
   const save = () => {
@@ -59,6 +67,12 @@ export default function PlayerDetailPage() {
       <div className="mt-6 grid gap-8 md:grid-cols-[280px_1fr]">
         <div className="mx-auto w-full max-w-72 self-start">
           <PlayerCard player={{ ...player, stats }} featured />
+          {editing && (
+            <p className="mt-3 text-center text-xs text-ink-dim">
+              Estás editando la <strong>base del scouting</strong>: los efectos de los partidos se suman
+              encima.
+            </p>
+          )}
         </div>
 
         <div>
@@ -68,7 +82,10 @@ export default function PlayerDetailPage() {
 
               <div className="mt-4">
                 {editing ? (
-                  <StatSliders stats={stats} onChange={(key, value) => setDraft((d) => (d ? { ...d, [key]: value } : d))} />
+                  <StatSliders
+                    stats={stats}
+                    onChange={(key, value) => setDraft((d) => (d ? { ...d, [key]: value } : d))}
+                  />
                 ) : (
                   <div className="flex flex-col gap-3">
                     {STAT_KEYS.map((key) => (
@@ -91,6 +108,15 @@ export default function PlayerDetailPage() {
                 )}
               </div>
 
+              {!editing && baseOverall != null && currentOverall != null && baseOverall !== currentOverall && (
+                <p className="mt-4 text-xs font-semibold text-ink-dim">
+                  Base del scouting: {baseOverall} · Con partidos:{' '}
+                  <span className={currentOverall > baseOverall ? 'text-pitch' : 'text-red-300'}>
+                    {currentOverall}
+                  </span>
+                </p>
+              )}
+
               <div className="mt-6 flex gap-2">
                 {editing ? (
                   <>
@@ -102,7 +128,7 @@ export default function PlayerDetailPage() {
                 ) : (
                   <Button variant="ghost" onClick={startEditing}>
                     <Pencil size={14} />
-                    Editar stats
+                    Editar base
                   </Button>
                 )}
               </div>
@@ -127,8 +153,8 @@ export default function PlayerDetailPage() {
             <div className="flex h-full min-h-64 flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed border-line p-8 text-center">
               <h2 className="text-xl font-black tracking-tight">Carta sin scoutear</h2>
               <p className="max-w-sm text-sm text-ink-dim">
-                Las stats de {player.nickname?.trim() || player.name} todavía no se revelaron. La idea es que las
-                defina la votación del grupo en la pretemporada — o cargalas vos ahora.
+                Las stats de {player.nickname?.trim() || player.name} todavía no se revelaron. La idea es que
+                las defina la votación del grupo en la pretemporada — o cargalas vos ahora.
               </p>
               <Button onClick={startEditing}>
                 <Pencil size={14} />

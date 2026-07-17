@@ -2,10 +2,12 @@ import { Check, PartyPopper, Telescope } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
+import { evolveStats } from '../algorithms/evolution'
 import { aggregateStats } from '../algorithms/scouting'
 import RevealGrid from '../components/preseason/RevealGrid'
 import VotingRound from '../components/preseason/VotingRound'
 import Button from '../components/ui/Button'
+import { useMatches } from '../hooks/useMatches'
 import { usePlayers } from '../hooks/usePlayers'
 import { usePreseason } from '../hooks/usePreseason'
 import type { PlayerStats } from '../types/player'
@@ -15,6 +17,7 @@ type Phase = 'intro' | 'pick' | 'vote' | 'handoff' | 'reveal' | 'done'
 
 export default function PreseasonPage() {
   const { players, updatePlayer } = usePlayers()
+  const { matches } = useMatches()
   const { preseason, start, commitRound, reveal } = usePreseason()
   const [phase, setPhase] = useState<Phase>(() =>
     preseason?.status === 'revealed' ? 'done' : preseason?.status === 'in-progress' ? 'pick' : 'intro',
@@ -63,7 +66,12 @@ export default function PreseasonPage() {
   }
 
   if (phase === 'reveal') {
-    return <RevealGrid players={players} onDone={() => navigate('/jugadores')} />
+    return (
+      <RevealGrid
+        players={players.map((p) => (p.stats ? { ...p, stats: evolveStats(p.stats, p, matches) } : p))}
+        onDone={() => navigate('/jugadores')}
+      />
+    )
   }
 
   if (phase === 'vote' && voter && target) {

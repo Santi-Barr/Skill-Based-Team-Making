@@ -63,7 +63,14 @@ export default function MatchesPage() {
       <div className="mt-6 flex flex-col gap-3">
         <AnimatePresence mode="popLayout">
           {matches.map((match, i) => (
-            <MatchCard key={match.id} match={match} players={players} index={i} onRemove={removeMatch} />
+            <MatchCard
+              key={match.id}
+              match={match}
+              players={players}
+              index={i}
+              onClick={() => navigate(`/partidos/${match.id}/reveal`)}
+              onRemove={removeMatch}
+            />
           ))}
         </AnimatePresence>
       </div>

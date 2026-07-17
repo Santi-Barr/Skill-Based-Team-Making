@@ -11,6 +11,7 @@ interface MatchCardProps {
   match: Match
   players: Player[]
   index?: number
+  onClick?: () => void
   onRemove?: (id: string) => void
 }
 
@@ -41,7 +42,7 @@ function AvatarStack({ ids, players, align }: { ids: string[]; players: Player[]
   )
 }
 
-export default function MatchCard({ match, players, index = 0, onRemove }: MatchCardProps) {
+export default function MatchCard({ match, players, index = 0, onClick, onRemove }: MatchCardProps) {
   const [confirming, setConfirming] = useState(false)
   const teamA = match.participants.filter((p) => p.team === 'A').map((p) => p.playerId)
   const teamB = match.participants.filter((p) => p.team === 'B').map((p) => p.playerId)
@@ -56,10 +57,16 @@ export default function MatchCard({ match, players, index = 0, onRemove }: Match
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
       transition={{ duration: 0.3, delay: Math.min(index * 0.05, 0.4), ease: 'easeOut' }}
-      className="group relative rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-pitch/30"
+      onClick={confirming ? undefined : onClick}
+      className={`group relative rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-pitch/30 ${
+        onClick && !confirming ? 'cursor-pointer' : ''
+      }`}
     >
       {confirming ? (
-        <div className="flex min-h-20 flex-col items-center justify-center gap-3 text-center">
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="flex min-h-20 flex-col items-center justify-center gap-3 text-center"
+        >
           <p className="text-sm">¿Borrar este partido? Se pierde para siempre.</p>
           <div className="flex gap-2">
             <Button variant="danger" size="sm" onClick={() => onRemove?.(match.id)}>
@@ -86,7 +93,10 @@ export default function MatchCard({ match, players, index = 0, onRemove }: Match
             <button
               type="button"
               aria-label="Borrar partido"
-              onClick={() => setConfirming(true)}
+              onClick={(e) => {
+                e.stopPropagation()
+                setConfirming(true)
+              }}
               className="absolute top-2 right-2 flex size-7 items-center justify-center rounded-lg border border-line bg-surface-2 text-ink-dim transition-all hover:text-red-300 sm:opacity-0 sm:group-hover:opacity-100"
             >
               <Trash2 size={13} />

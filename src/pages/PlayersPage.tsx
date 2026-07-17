@@ -2,15 +2,18 @@ import { Plus, Telescope, UserPlus } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
+import { evolveStats } from '../algorithms/evolution'
 import AddPlayerDialog from '../components/players/AddPlayerDialog'
 import PlayerCard from '../components/players/PlayerCard'
 import Button from '../components/ui/Button'
+import { useMatches } from '../hooks/useMatches'
 import { usePlayers } from '../hooks/usePlayers'
 import { usePreseason } from '../hooks/usePreseason'
 
 export default function PlayersPage() {
   const { players, addPlayer, removePlayer } = usePlayers()
   const { preseason } = usePreseason()
+  const { matches } = useMatches()
   const [dialogOpen, setDialogOpen] = useState(false)
   const navigate = useNavigate()
 
@@ -81,7 +84,7 @@ export default function PlayersPage() {
               {players.map((player, i) => (
                 <PlayerCard
                   key={player.id}
-                  player={player}
+                  player={player.stats ? { ...player, stats: evolveStats(player.stats, player, matches) } : player}
                   index={i}
                   onClick={() => navigate(`/jugadores/${player.id}`)}
                   onRemove={removePlayer}
