@@ -14,6 +14,10 @@ export function gradientFor(seed: string): string {
   return GRADIENTS[hash % GRADIENTS.length]
 }
 
+export function displayName(player: { name: string; nickname?: string }): string {
+  return player.nickname?.trim() || player.name
+}
+
 export function initialsOf(text: string): string {
   const words = text.trim().split(/\s+/).slice(0, 2)
   return words.map((w) => [...w][0]?.toUpperCase() ?? '').join('') || '?'

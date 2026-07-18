@@ -48,6 +48,6 @@ Tema: dark único. Tokens en `src/index.css` (`@theme`): `night`, `surface`, `su
 - [x] It. 2b — Pretemporada: votación cruzada "pasá el teléfono" + reveal + autopercepción (2026-07-16)
 - [x] It. 3 — Cargar un partido: wizard de 4 pasos, evento inmutable (2026-07-16)
 - [x] It. 4 — El reveal: las cartas reaccionan al partido, stats derivadas base+partidos (2026-07-17)
-- [ ] It. 5 — Historial, rachas y dashboard
+- [x] It. 5 — Historial, rachas y dashboard: tabla con medallas, rachas activas, dashboard vivo (2026-07-18)
 - [ ] It. 6 — Equipos: balance automático, draft manual, comparación visual
 - [ ] It. 7 — Backup: exportar/importar datos (IMPRESCINDIBLE antes del primer uso real)

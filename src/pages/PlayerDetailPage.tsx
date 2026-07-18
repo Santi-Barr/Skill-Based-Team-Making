@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { evolveStats } from '../algorithms/evolution'
 import { calculateOverall } from '../algorithms/overall'
+import { playerRecord } from '../algorithms/records'
 import { biggestGap, selfStats } from '../algorithms/scouting'
 import PlayerCard from '../components/players/PlayerCard'
 import StatRadar from '../components/players/StatRadar'
@@ -28,6 +29,7 @@ export default function PlayerDetailPage() {
   const editing = draft !== null
   // La carta vigente es derivada: base del scouting + efectos de los partidos (D1).
   const current = player.stats ? evolveStats(player.stats, player, matches) : undefined
+  const record = playerRecord(player.id, matches)
   const stats = editing ? draft : current
 
   const baseOverall = player.stats ? calculateOverall(player.stats, player.position) : undefined
@@ -72,6 +74,17 @@ export default function PlayerDetailPage() {
               Estás editando la <strong>base del scouting</strong>: los efectos de los partidos se suman
               encima.
             </p>
+          )}
+          {!editing && record.played > 0 && (
+            <div className="mt-4 flex flex-wrap justify-center gap-1.5 text-xs font-bold">
+              <span className="rounded-full border border-line bg-surface-2 px-2.5 py-1">PJ {record.played}</span>
+              <span className="rounded-full border border-line bg-surface-2 px-2.5 py-1">
+                {record.wins}-{record.draws}-{record.losses}
+              </span>
+              <span className="rounded-full border border-line bg-surface-2 px-2.5 py-1">⚽ {record.goals}</span>
+              <span className="rounded-full border border-line bg-surface-2 px-2.5 py-1">🅰️ {record.assists}</span>
+              <span className="rounded-full border border-line bg-surface-2 px-2.5 py-1">⭐ {record.mvps}</span>
+            </div>
           )}
         </div>
 
