@@ -1,10 +1,11 @@
-import { History, Home, Swords, Users } from 'lucide-react'
+import { History, Home, Scale, Swords, Users } from 'lucide-react'
 import { motion } from 'motion/react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 
 const navItems = [
   { to: '/', label: 'Inicio', icon: Home },
   { to: '/jugadores', label: 'Jugadores', icon: Users },
+  { to: '/equipos', label: 'Equipos', icon: Scale },
   { to: '/partidos', label: 'Partidos', icon: Swords },
   { to: '/historial', label: 'Historial', icon: History },
 ]

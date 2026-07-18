@@ -10,6 +10,7 @@ import TeamsStep from '../components/matches/TeamsStep'
 import Button from '../components/ui/Button'
 import { useMatches } from '../hooks/useMatches'
 import { usePlayers } from '../hooks/usePlayers'
+import { clearLineup, getLineup } from '../services/lineupRepository'
 import type { TeamSide } from '../types/match'
 import { todayKey } from '../utils/dates'
 
@@ -26,8 +27,23 @@ export default function NewMatchPage() {
   const [details, setDetails] = useState<Record<string, ParticipantDetail>>({})
   const [mvpId, setMvpId] = useState<string | null>(null)
   const [playedAt, setPlayedAt] = useState(todayKey)
+  const [lineup] = useState(() => getLineup())
 
   if (players.length < 2) return <Navigate to="/jugadores" replace />
+
+  const lineupValid =
+    lineup !== null &&
+    lineup.selected.length >= 2 &&
+    lineup.selected.every((id) => players.some((p) => p.id === id)) &&
+    lineup.selected.some((id) => lineup.teams[id] === 'A') &&
+    lineup.selected.some((id) => lineup.teams[id] === 'B')
+
+  const useLineup = () => {
+    if (!lineupValid || !lineup) return
+    setSelected(lineup.selected)
+    setTeams(lineup.teams)
+    setStep(2)
+  }
 
   const participants = players.filter((p) => selected.includes(p.id))
   const teamCounts = { A: 0, B: 0 }
@@ -68,6 +84,7 @@ export default function NewMatchPage() {
       })),
       mvpId: mvpId ?? undefined,
     })
+    clearLineup()
     navigate(`/partidos/${saved.id}/reveal`)
   }
 
@@ -115,7 +132,24 @@ export default function NewMatchPage() {
         transition={{ duration: 0.25, ease: 'easeOut' }}
         className="mt-6"
       >
-        {step === 0 && <SelectPlayersStep players={players} selected={selected} onToggle={toggleSelected} />}
+        {step === 0 && (
+          <>
+            {lineupValid && (
+              <button
+                type="button"
+                onClick={useLineup}
+                className="mb-4 flex w-full items-center justify-between gap-3 rounded-2xl border border-volt/40 bg-volt/10 p-4 text-left transition-all hover:border-volt/70 active:scale-[0.99]"
+              >
+                <div>
+                  <p className="font-bold">⚡ Equipos ya armados</p>
+                  <p className="text-sm text-ink-dim">Los guardaste desde Equipos — saltá directo al resultado.</p>
+                </div>
+                <span className="shrink-0 text-sm font-bold text-volt">Usarlos →</span>
+              </button>
+            )}
+            <SelectPlayersStep players={players} selected={selected} onToggle={toggleSelected} />
+          </>
+        )}
         {step === 1 && <TeamsStep players={participants} teams={teams} onToggle={toggleTeam} />}
         {step === 2 && (
           <ScoreStep

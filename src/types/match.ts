@@ -20,3 +20,10 @@ export interface Match {
 export type NewMatch = Omit<Match, 'id' | 'createdAt'>
 
 export const TEAM_LABELS: Record<TeamSide, string> = { A: 'Equipo A', B: 'Equipo B' }
+
+/** Equipos armados antes de jugar: el wizard de partido los ofrece como atajo. */
+export interface Lineup {
+  selected: string[]
+  teams: Record<string, TeamSide>
+  createdAt: string
+}

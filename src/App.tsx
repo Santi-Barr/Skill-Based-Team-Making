@@ -8,6 +8,7 @@ import NewMatchPage from './pages/NewMatchPage'
 import PlayerDetailPage from './pages/PlayerDetailPage'
 import PlayersPage from './pages/PlayersPage'
 import PreseasonPage from './pages/PreseasonPage'
+import TeamsPage from './pages/TeamsPage'
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/jugadores" element={<PlayersPage />} />
         <Route path="/jugadores/:id" element={<PlayerDetailPage />} />
         <Route path="/pretemporada" element={<PreseasonPage />} />
+        <Route path="/equipos" element={<TeamsPage />} />
         <Route path="/partidos" element={<MatchesPage />} />
         <Route path="/partidos/nuevo" element={<NewMatchPage />} />
         <Route path="/partidos/:id/reveal" element={<MatchRevealPage />} />

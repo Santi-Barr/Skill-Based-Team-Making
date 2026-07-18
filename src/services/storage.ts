@@ -31,3 +31,7 @@ export function saveData<T>(key: string, version: number, data: T): void {
   const envelope: Envelope<T> = { version, data }
   localStorage.setItem(fullKey(key), JSON.stringify(envelope))
 }
+
+export function removeData(key: string): void {
+  localStorage.removeItem(fullKey(key))
+}

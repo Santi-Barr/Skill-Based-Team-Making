@@ -9,9 +9,9 @@ import { useMatches } from '../hooks/useMatches'
 import { usePlayers } from '../hooks/usePlayers'
 
 const roadmap = [
-  { step: 'Iteración 6', title: 'Equipos', detail: 'Balance automático y comparación visual.' },
   { step: 'Iteración 7', title: 'Backup', detail: 'Exportar e importar la historia del grupo.' },
   { step: 'Futuro', title: 'Temporadas', detail: 'Logros, Hall of Fame y cartas especiales.' },
+  { step: 'Futuro', title: 'Compartir', detail: 'Tu carta como imagen, directo al grupo.' },
 ]
 
 function StatTile({ value, label }: { value: number; label: string }) {
