@@ -70,7 +70,7 @@ export default function DashboardPage() {
         <div className="grid w-full gap-3 sm:grid-cols-3">
           {roadmap.map((item, i) => (
             <motion.article
-              key={item.step}
+              key={item.title}
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: 0.15 + i * 0.08, ease: 'easeOut' }}

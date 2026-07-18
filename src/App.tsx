@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router'
 import AppShell from './components/layout/AppShell'
+import BackupPage from './pages/BackupPage'
 import DashboardPage from './pages/DashboardPage'
 import HistoryPage from './pages/HistoryPage'
 import MatchesPage from './pages/MatchesPage'
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/jugadores/:id" element={<PlayerDetailPage />} />
         <Route path="/pretemporada" element={<PreseasonPage />} />
         <Route path="/equipos" element={<TeamsPage />} />
+        <Route path="/respaldo" element={<BackupPage />} />
         <Route path="/partidos" element={<MatchesPage />} />
         <Route path="/partidos/nuevo" element={<NewMatchPage />} />
         <Route path="/partidos/:id/reveal" element={<MatchRevealPage />} />

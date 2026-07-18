@@ -35,3 +35,28 @@ export function saveData<T>(key: string, version: number, data: T): void {
 export function removeData(key: string): void {
   localStorage.removeItem(fullKey(key))
 }
+
+/** Todo el namespace en crudo (envelopes incluidos), para respaldos. */
+export function exportNamespace(): Record<string, string> {
+  const entries: Record<string, string> = {}
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i)!
+    if (key.startsWith(`${NAMESPACE}:`)) {
+      entries[key.slice(NAMESPACE.length + 1)] = localStorage.getItem(key)!
+    }
+  }
+  return entries
+}
+
+/** Reemplaza el namespace completo por el contenido importado. */
+export function importNamespace(entries: Record<string, string>): void {
+  const existing: string[] = []
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i)!
+    if (key.startsWith(`${NAMESPACE}:`)) existing.push(key)
+  }
+  for (const key of existing) localStorage.removeItem(key)
+  for (const [key, value] of Object.entries(entries)) {
+    localStorage.setItem(fullKey(key), value)
+  }
+}

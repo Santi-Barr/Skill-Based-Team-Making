@@ -1,6 +1,6 @@
-import { History, Home, Scale, Swords, Users } from 'lucide-react'
+import { Database, History, Home, Scale, Swords, Users } from 'lucide-react'
 import { motion } from 'motion/react'
-import { NavLink, Outlet, useLocation } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 
 const navItems = [
   { to: '/', label: 'Inicio', icon: Home },
@@ -15,11 +15,20 @@ export default function AppShell() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-4">
-      <header className="flex items-center gap-2 py-6">
-        <span className="text-2xl">⚽</span>
-        <span className="bg-linear-to-r from-pitch to-volt bg-clip-text text-lg font-black tracking-tight text-transparent">
-          ULTIMATE FOOTBALL
-        </span>
+      <header className="flex items-center justify-between py-6">
+        <div className="flex items-center gap-2">
+          <span className="text-2xl">⚽</span>
+          <span className="bg-linear-to-r from-pitch to-volt bg-clip-text text-lg font-black tracking-tight text-transparent">
+            ULTIMATE FOOTBALL
+          </span>
+        </div>
+        <Link
+          to="/respaldo"
+          aria-label="Respaldo"
+          className="flex size-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-dim transition-colors hover:text-ink"
+        >
+          <Database size={15} />
+        </Link>
       </header>
 
       <nav className="flex gap-1 rounded-2xl border border-line bg-surface/70 p-1.5 backdrop-blur">

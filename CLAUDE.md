@@ -50,4 +50,4 @@ Tema: dark único. Tokens en `src/index.css` (`@theme`): `night`, `surface`, `su
 - [x] It. 4 — El reveal: las cartas reaccionan al partido, stats derivadas base+partidos (2026-07-17)
 - [x] It. 5 — Historial, rachas y dashboard: tabla con medallas, rachas activas, dashboard vivo (2026-07-18)
 - [x] It. 6 — Equipos: balance automático con opciones, retoque manual, comparación visual, lineup→wizard (2026-07-18)
-- [ ] It. 7 — Backup: exportar/importar datos (IMPRESCINDIBLE antes del primer uso real)
+- [x] It. 7 — Backup: exportar/importar JSON con confirmación (2026-07-18) — **MVP completo**
